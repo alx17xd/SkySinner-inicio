@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Sinner | Barcelona</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        /* CORRECCIÓN DE FONDO Y SCROLL */
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+            background: #000; /* Fondo negro base para evitar el blanco */
+        }
+        
+        body { 
+            color: #d1d1d1; 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth; 
+            min-height: 100vh;
+        }
+
+        .font-serif { font-family: 'Cinzel', serif; }
+        
+        .bg-temple {
+            /* Se cambia fixed para que el fondo no se mueva y cubra siempre todo */
+            background: 
+                radial-gradient(circle at 50% -10%, #2a0000 0%, transparent 40%),
+                radial-gradient(circle at center, #0a0000 0%, #000 100%);
+            background-attachment: fixed; 
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glow-red {
+            color: #ff0000;
+            text-shadow: 0 0 12px rgba(255, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: clamp(0.3em, 5vw, 0.8em); 
+            font-size: clamp(2rem, 10vw, 4rem); 
+        }
+
+        /* BOTONES SUPERIORES FIJOS */
+        .top-nav-element {
+            position: fixed;
+            top: 2rem;
+            z-index: 999;
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            background: rgba(0,0,0,0.6);
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,0,0,0.2);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .top-nav-element:hover {
+            border-color: rgba(255,0,0,0.5);
+            box-shadow: 0 0 15px rgba(255,0,0,0.1);
+        }
+
+        .lang-switch { right: 1rem; }
+        .menu-fixed { left: 1rem; color: #ff0000; letter-spacing: 0.2em; }
+
+        .btn-action { 
+            border: 1px solid rgba(255, 0, 0, 0.5); 
+            color: #ff0000; 
+            padding: 0.8rem 2.2rem; 
+            text-transform: uppercase; 
+            font-family: 'Cinzel', serif; 
+            letter-spacing: 0.3em; 
+            transition: all 0.4s ease;
+            background: transparent;
+            font-size: 0.65rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-action:hover { 
+            background: #ff0000; 
+            color: #000; 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3); 
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.2), transparent);
+            margin: 4rem auto;
+            width: 30%;
+        }
+    </style>
+</head>
+<body class="bg-temple">
+
+    <a href="menu.html" id="btn-top-menu" class="top-nav-element menu-fixed">
+        MENU
+    </a>
+
+    <nav class="top-nav-element lang-switch">
+        <button onclick="setLanguage('en')" id="btn-en" class="text-red-600 font-bold hover:text-red-400 transition">EN</button>
+        <span class="mx-1 opacity-20 text-white">|</span>
+        <button onclick="setLanguage('es')" id="btn-es" class="text-white/40 hover:text-red-500 transition">ES</button>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-48 pb-20 flex flex-col items-center text-center">
+        
+        <header class="mb-16 w-full">
+            <h1 class="font-serif glow-red mb-10">SkySinner</h1>
+            <div class="space-y-6">
+                <h2 id="tagline" class="font-serif tracking-[0.4em] md:tracking-[0.6em] text-[9px] text-red-900/80 uppercase">No one comes in clean</h2>
+                <p id="description" class="text-sm md:text-lg leading-relaxed text-red-100/50 font-light italic max-w-xl mx-auto">
+                    SkySinner is a cocktail and music bar in Barcelona inspired by the seven deadly sins. Not in a drama way. In an honest one.
+                </p>
+            </div>
+        </header>
+
+        <div class="divider"></div>
+
+        <section class="grid md:grid-cols-2 gap-16 mb-24 max-w-3xl mx-auto">
+            <div class="space-y-4">
+                <h3 id="ritual-title" class="font-serif text-red-700 text-sm tracking-widest uppercase">The Midnight Ritual</h3>
+                <p id="ritual-days" class="text-[8px] text-red-900/60 uppercase tracking-widest">Every Friday and Saturday</p>
+                <p id="ritual-desc" class="text-xs text-red-100/40 leading-relaxed italic">
+                    Scan the code. Write one sin. Be honest. At midnight, confessions appear on our walls.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h3 id="sound-title" class="font-serif text-red-700 text-sm tracking-widest uppercase">The Sound</h3>
+                <p id="sound-hours" class="text-[8px] text-red-900/60 uppercase tracking-widest">Live Sessions until 23:00</p>
+                <p id="sound-desc" class="text-xs text-red-100/40 leading-relaxed italic">
+                    Live music that sets the tone for the night. Elegant, immersive, unexpected.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <h3 id="res-title" class="font-serif text-red-900 text-[9px] tracking-[0.5em] uppercase mb-8 text-center">Ready to sin responsibly?</h3>
+            <div class="flex justify-center">
+                <a href="https://wa.me/34677631116" target="_blank" rel="noopener" id="btn-wa" class="btn-action">
+                    Reserve via whatsapp
+                </a>
+            </div>
+
+            <div class="mt-32 space-y-4">
+                <p id="kitchen-info" class="text-[9px] uppercase tracking-[0.3em] text-red-900/40">Kitchen open until 23:30</p>
+                <div class="opacity-20 text-[9px] tracking-[0.3em] uppercase space-y-1">
+                    <p>SkySinner • Barcelona</p>
+                    <p>Carrer d' Arago 221</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const texts = {
+            en: {
+                topMenu: "MENU",
+                tagline: "No one comes in clean",
+                description: "SkySinner is a cocktail and music bar in Barcelona inspired by the seven deadly sins. Not in a drama way. In an honest one.",
+                kitchen: "Kitchen open until 23:30",
+                ritualTitle: "The Midnight Ritual",
+                ritualDays: "Every Friday and Saturday",
+                ritualDesc: "Scan the code. Write one sin. Be honest. At midnight, confessions appear on our walls.",
+                soundTitle: "The Sound",
+                soundHours: "Live Sessions until 23:00",
+                soundDesc: "Live music that sets the tone for the night. Elegant, immersive, unexpected.",
+                resTitle: "Ready to sin responsibly?",
+                btnWa: "Reserve via whatsapp"
+            },
+            es: {
+                topMenu: "MENÚ",
+                tagline: "Nadie entra limpio",
+                description: "SkySinner es un bar de cócteles y música en Barcelona inspirado en los siete pecados capitales. Sin dramatismos. Con honestidad.",
+                kitchen: "Cocina abierta hasta las 23:30",
+                ritualTitle: "El Ritual de Medianoche",
+                ritualDays: "Todos los Viernes y Sábados",
+                ritualDesc: "Escanea el código. Escribe un pecado. Sé honesto. A medianoche, confesiones aparecerán en nuestras paredes.",
+                soundTitle: "El Sonido",
+                soundHours: "Sesiones en Vivo hasta las 23:00",
+                soundDesc: "Música en vivo que marca el tono de la noche. Elegante, inmersiva, inesperada.",
+                resTitle: "¿Listo para pecar responsablemente?",
+                btnWa: "Reservar por whatsapp"
+            }
+        };
+
+        function setLanguage(lang) {
+            Object.keys(texts[lang]).forEach(key => {
+                const id = key.replace(/([A-Z])/g, "-$1").toLowerCase();
+                const el = document.getElementById(id);
+                if(el) el.textContent = texts[lang][key];
+
+                if(key === "topMenu") {
+                    document.getElementById('btn-top-menu').textContent = texts[lang][key];
+                }
+            });
+            const isEn = lang === 'en';
+            document.getElementById('btn-en').className = isEn ? 'text-red-600 font-bold' : 'text-white/30 hover:text-red-500 transition';
+            document.getElementById('btn-es').className = !isEn ? 'text-red-600 font-bold' : 'text-white/30 hover:text-red-500 transition';
+        }
+    </script>
+</body>
+</html>
